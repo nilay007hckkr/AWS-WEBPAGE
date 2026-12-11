@@ -1,0 +1,5 @@
+# Not part of the website: keep these out of a Vercel upload (leading / = project root only)
+/tools
+/.git*
+/README.md
+/instructions.md

@@ -1,0 +1,11 @@
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: max(64px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); border: 0; background: none; color: #fff; }
+.lightbox::backdrop { background: rgba(5, 7, 18, .92); }
+.lightbox img { width: min(100%, (100dvh - 150px) * var(--r)); height: auto; aspect-ratio: var(--r); border-radius: 4px; background: #dcd8d2; }
+.lightbox p { max-width: 36em; margin: 0; font: 1rem/1.45 var(--serif); text-align: center; }
+.lightbox .pill { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); font-size: 1.1rem; }
+html:has(.lightbox[open]) { overflow: hidden; background: #050712; } /* the page holds still behind it; style.css keeps the scrollbar's space (so no sideways jump), painted here like the backdrop */
+::view-transition-group(photo), ::view-transition-old(photo), ::view-transition-new(photo) { animation-duration: .28s; animation-timing-function: var(--ease); }
+@media (orientation: landscape) and (max-height: 500px) { /* a phone on its side: the ✕ sits beside the photo, not above it, so the photo still grows */
+  .lightbox[open] { padding-top: 12px; }
+  .lightbox img { width: min(100% - 112px, (100dvh - 90px) * var(--r)); }
+}

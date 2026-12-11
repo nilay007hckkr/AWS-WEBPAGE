@@ -1,0 +1,3 @@
+// Runs before first paint (loaded in <head>, not deferred): "js" switches on the gate and the night sky;
+// visitors who made their choice at the gate before skip both, and "still" holds every animation for those who switched motion off. A file, not an inline script, so the security policy needs no hash for it.
+(function (d) { var c = 'js', sky = 'night'; try { var s = localStorage.getItem('sound'); if (s === 'off' || s === 'on') { c += ' entered dropped'; sky = 'day' } if (localStorage.getItem('motion') === 'off') c += ' still' } catch (e) { } d.className = c; d.setAttribute('data-sky', sky) })(document.documentElement)

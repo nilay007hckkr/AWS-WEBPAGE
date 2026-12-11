@@ -1,0 +1,5 @@
+Sky photographs: Poly Haven "pure sky" HDRIs, licence CC0 (public domain) — https://polyhaven.com/hdris/skies
+  sky-day.webp, clouds.webp  <- kloofendal_48d_partly_cloudy_puresky
+  sky-dusk.webp              <- belfast_sunset_puresky
+  sky-night.webp             <- kloppenheim_02_puresky
+Cut and graded with tools/skies.py.

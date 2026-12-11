@@ -1,0 +1,14 @@
+# Never commit these: keys, tokens and local deploy settings
+.env
+.env.*
+.vercel/
+*.pem
+*.key
+# Editor and system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+__pycache__/
+*.swp

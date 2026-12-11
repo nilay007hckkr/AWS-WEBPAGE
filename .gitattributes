@@ -1,0 +1,2 @@
+# Calendar files must keep their CRLF line ends exactly as tools/ics.py writes them
+*.ics -text

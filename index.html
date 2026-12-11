@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AWS Student Builder Group · GEHU Bhimtal</title>
+  <meta name="description" content="Graphic Era Hill University's student community powered by AWS. Build above the clouds.">
+  <meta name="theme-color" content="#0a1a4a">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- Link previews (WhatsApp, LinkedIn, Facebook) need full https addresses. A changed picture needs a new file name: they cache it by address. -->
+  <link rel="canonical" href="https://www.awsclubgehu.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AWS Student Builder Group">
+  <meta property="og:title" content="AWS Student Builder Group · GEHU Bhimtal">
+  <meta property="og:description" content="Graphic Era Hill University's student community powered by AWS. Build above the clouds.">
+  <meta property="og:url" content="https://www.awsclubgehu.in/">
+  <meta property="og:image" content="https://www.awsclubgehu.in/assets/share/home.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Build above the clouds: the club's headline over a bright sky, with its logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.awsclubgehu.in/assets/share/home.jpg">
+  <link rel="preload" href="assets/fonts/roboto-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Runs before first paint: "js" switches on the gate and the night sky; visitors who made their choice at the gate before skip both. -->
+  <script src="js/boot.js"></script>
+</head>
+
+<body>
+  <!-- The sky: three real 360-degree sky photos (see assets/sky/CREDITS.txt), each sliding sideways in a loop.
+       It stays fixed behind the page; js/main.js fades between them as you scroll (night, day, dusk).
+       Day and dusk are hidden behind the gate, so js/main.js (loadLate) fetches them after the first view, then the
+       italic face; without JavaScript the <noscript> in the day belt brings both. -->
+  <div class="heaven" aria-hidden="true">
+    <div class="sky-l night"><div class="belt" style="--d:320s"><img src="assets/sky/sky-night.webp" width="4096" height="580" alt=""><img src="assets/sky/sky-night.webp" width="4096" height="580" alt=""></div></div>
+    <div class="sky-l day"><div class="belt" style="--d:230s"><img data-src="assets/sky/sky-day.webp" width="4096" height="580" alt=""><img data-src="assets/sky/sky-day.webp" width="4096" height="580" alt=""><noscript><link rel="stylesheet" href="css/italic.css"><img src="assets/sky/sky-day.webp" width="4096" height="580" alt=""><img src="assets/sky/sky-day.webp" width="4096" height="580" alt=""></noscript></div></div>
+    <div class="sky-l dusk"><div class="belt" style="--d:280s"><img data-src="assets/sky/sky-dusk.webp" width="4096" height="580" alt=""><img data-src="assets/sky/sky-dusk.webp" width="4096" height="580" alt=""></div></div>
+    <!-- From "Home base" on, the campus photo zooms in over the sky, centred on the university emblem, and stays as the
+         backdrop. A pre-blurred copy lies under a sharp one that is masked to the middle, so the edges go soft with no live
+         blur; its hilltop fades into the moving sky, and a bank of cloud drifts across it. -->
+    <div class="campus-bg"><div class="campus-in">
+      <div class="soft"><img class="shot" src="assets/img/campus-blur.webp" width="760" height="293" alt=""></div>
+      <div class="sharp"><img class="shot" src="assets/img/campus-blur.webp" data-src="assets/img/campus-full.webp" width="1900" height="733" alt=""></div>
+      <div class="bank" style="--at:-58s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img fetchpriority="high" src="assets/sky/clouds.webp" width="6656" height="528" alt=""></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt=""></picture></div></div>
+      <i class="tint t-dusk"></i><i class="tint t-night"></i>
+    </div></div>
+    <div class="veil"></div>
+    <div class="flash"></div>
+  </div>
+
+  <!-- Browsers only allow sound after a tap, so the first screen asks for one, and says whose site this is. -->
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+    <div class="stamps" aria-hidden="true">
+      <img src="assets/img/logo.webp" width="158" height="160" alt="" style="--i:0">
+      <img src="assets/img/logo.webp" width="158" height="160" alt="" style="--i:1">
+      <img src="assets/img/logo.webp" width="158" height="160" alt="" style="--i:2">
+      <img src="assets/img/logo.webp" width="158" height="160" alt="" style="--i:3">
+      <img src="assets/img/logo.webp" width="158" height="160" alt="" style="--i:4">
+    </div>
+    <p class="tag">AWS Student Builder Group&nbsp;· GEHU&nbsp;Bhimtal</p>
+    <p id="gate-h" class="gate-go">Sunrise,<br>with sound?</p>
+    <p>Open to every Graphic Era student · no AWS experience needed</p>
+    <div class="gate-row">
+      <button class="pill big blue" data-enter="sound">♪ With sound</button>
+      <button class="pill big" data-enter="muted">Muted</button>
+    </div>
+    <p class="fine">Your choice is remembered on this device.</p>
+  </div>
+
+  <div id="page">
+    <!-- To change the track: replace the file, then run  python3 tools/beatmap.py assets/audio/theme.mp3 > assets/audio/beatmap.js -->
+    <audio id="bgm" src="assets/audio/theme.mp3" loop preload="none"></audio>
+
+    <nav class="nav track" aria-label="Main">
+      <a class="pill brand" href="#sky" aria-label="AWS Student Builder Group, top"><img src="assets/img/logo.webp" width="158" height="160" alt=""><em>SBG</em></a>
+      <a class="pill" href="#events">Events</a>
+      <a class="pill" href="#team">Team</a>
+      <a class="pill blue" href="#join">Join</a>
+      <button class="pill round" id="sound" type="button" aria-pressed="false" aria-label="Music" title="Music">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9.5 5 5m0-5-5 5"/></svg>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="pill round" id="motion" type="button" aria-pressed="true" aria-label="Animations" title="Animations">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3"/><path class="off" d="M5 21 19 3"/></svg>
+      </button>
+    </nav>
+
+    <nav class="dots" aria-label="Scenes">
+      <a href="#sky" aria-label="Sky"></a>
+      <a href="#stack" aria-label="What we build with"></a>
+      <a href="#events" aria-label="Events"></a>
+      <a href="#team" aria-label="Team"></a>
+      <a href="#join" aria-label="Join"></a>
+    </nav>
+
+    <!-- Short status messages and the privacy question (js/extras.js). Fixed on screen; here so a keyboard reaches them early. -->
+    <div class="dock">
+      <div class="toast"><span role="status" aria-live="polite"></span><button type="button" aria-label="Dismiss" hidden>×</button></div>
+    </div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ============ 1 · SKY ============ -->
+      <section class="sky" id="sky">
+        <div class="sky-copy">
+          <h1 data-in style="--i:0"><span id="kick" data-beat=".016" data-crypt>Build above <em>the clouds.</em></span></h1>
+          <p class="tag" data-in data-crypt style="--i:2">AWS Student Builder Group&nbsp;· GEHU&nbsp;Bhimtal</p>
+          <p class="pitch" data-in style="--i:3">A student cloud club at GEHU Bhimtal. We build real projects, run hackathons and study for AWS certs together. No AWS experience needed.</p>
+          <p class="cta" data-in style="--i:4"><a class="pill big blue" href="#join">Join the club</a><a class="pill big" href="#events">Events ↓</a></p>
+        </div>
+        <div class="bank"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img fetchpriority="high" src="assets/sky/clouds.webp" width="6656" height="528" alt=""></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt=""></picture></div></div>
+        <div class="sunrise" aria-hidden="true"></div>
+      </section>
+
+      <!-- ============ 2 · STACK: each word rises through a passing bank of cloud ============ -->
+      <section class="stack" id="stack" aria-labelledby="stack-h">
+        <div class="band">
+          <h2 class="tag" id="stack-h" data-crypt>We build with</h2>
+          <p class="tag" data-crypt>EC2&nbsp;· S3&nbsp;· IAM&nbsp;· Lambda</p>
+          <h3 class="word" data-beat=".035" data-crypt>Cloud</h3>
+          <div class="bank" style="--at:-20s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+        </div>
+        <div class="band">
+          <p class="tag" data-crypt>Bedrock&nbsp;· SageMaker</p>
+          <h3 class="word" data-beat=".035" data-crypt><em>AI</em></h3>
+          <div class="bank" style="--at:-71s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+        </div>
+        <div class="band">
+          <p class="tag" data-crypt>Actions&nbsp;· CodePipeline&nbsp;· Docker</p>
+          <h3 class="word" data-beat=".035" data-crypt>DevOps</h3>
+          <div class="bank" style="--at:-47s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+        </div>
+        <div class="band">
+          <p class="tag" data-crypt>Cloud-native apps&nbsp;· serverless APIs</p>
+          <h3 class="word" data-beat=".035" data-crypt><em>Full stack</em></h3>
+          <div class="bank" style="--at:-9s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+        </div>
+        <div class="band">
+          <p class="tag" data-crypt>Cloud Practitioner&nbsp;· Solutions Architect</p>
+          <h3 class="word" data-beat=".035" data-crypt>Certs</h3>
+          <div class="bank" style="--at:-88s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+        </div>
+        <div class="band land">
+          <p class="tag" data-reveal data-crypt>Home base&nbsp;· GEHU Bhimtal</p>
+          <noscript>
+            <figure class="campus"><img src="assets/img/campus-full.webp" width="1900" height="733" alt="The Bhimtal campus under a forested hillside"></figure>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- ============ 3 · EVENTS: the sky turns to dusk ============ -->
+      <section class="scene" id="events">
+        <!-- The next event. When a date is fixed: write its name, date line and links into the first block, put the start and end in
+             data-start / data-end (like 2027-01-18T14:00+05:30), make the calendar file with tools/ics.py, and move the word "hidden"
+             from the first block to the second. js/extras.js swaps them back by itself once the event is over. -->
+        <article class="next wrap" id="next" data-reveal data-start="" data-end="">
+          <div class="next-on" hidden>
+            <p class="tag">Next launch&nbsp;· Event name</p>
+            <h2 class="when">Day, date · time · place <span data-countdown></span></h2>
+            <p class="actions">
+              <a class="pill blue big" href="/events/event-name.ics" download>Add to calendar</a>
+              <a class="pill big" href="https://www.meetup.com/aws-sbg-at-graphic-era-hill-university-bhimtal" target="_blank" rel="noopener noreferrer">RSVP on Meetup ↗</a>
+              <button class="pill big" type="button" data-share="#next">Share</button>
+            </p>
+          </div>
+          <div class="next-off">
+            <p class="tag">Next launch</p>
+            <h2 class="when">Next launch is being planned.</h2>
+            <p class="actions">
+              <a class="pill blue big" href="https://chat.whatsapp.com/KJ8cUIfKNcVFPbrzMUJcEo" target="_blank" rel="noopener noreferrer">Join the group ↗</a>
+              <a class="pill big" href="https://www.meetup.com/aws-sbg-at-graphic-era-hill-university-bhimtal" target="_blank" rel="noopener noreferrer">Meetup ↗</a>
+            </p>
+            <div class="cols"><div>
+              <h3>While you wait, start here</h3>
+              <a href="articles/article-1.html" data-ev="read:article">What actually runs the internet?</a>
+              <a href="assets/docs/Handbook.pdf" target="_blank" rel="noopener" data-ev="read:handbook">Handbook · PDF, 10 MB</a>
+              <a href="https://aws.amazon.com/certification/" target="_blank" rel="noopener noreferrer">AWS Certification: Cloud Practitioner or AI Practitioner ↗</a>
+            </div></div>
+          </div>
+        </article>
+        <!-- Past events, newest first: each one is an <article class="event"> block. To add one, see instructions.md ("A new event"). -->
+        <article class="event">
+          <div class="wrap">
+            <p class="tag" data-reveal data-crypt>Vibeathon 2026&nbsp;· 41 teams&nbsp;· 3 rounds</p>
+            <h2 class="huge" data-reveal data-beat=".02"><span class="sr-only">Vibeathon 2026: </span>Prompt. Build.<br><em>Deploy.</em></h2>
+          </div>
+          <div class="rail" tabindex="0" role="group" aria-label="Vibeathon photos. Drag sideways or use the arrow keys">
+            <figure class="print"><img src="assets/img/events/vibeathon-4.webp" srcset="assets/img/events/vibeathon-4-phone.webp 520w, assets/img/events/vibeathon-4.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="A hall full of teams building on their laptops"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-8.webp" srcset="assets/img/events/vibeathon-8-phone.webp 924w, assets/img/events/vibeathon-8.webp 1200w" sizes="(max-width: 389px) 280px, (max-width: 740px) 72vw, 534px" width="1200" height="900" loading="lazy" decoding="async" alt="A team gathered around a laptop discussing their build"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-3.webp" srcset="assets/img/events/vibeathon-3-phone.webp 980w, assets/img/events/vibeathon-3.webp 1200w" sizes="(max-width: 389px) 297px, (max-width: 740px) 77vw, 566px" width="1200" height="849" loading="lazy" decoding="async" alt="Certificates being presented on stage"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-1.webp" srcset="assets/img/events/vibeathon-1-phone.webp 531w, assets/img/events/vibeathon-1.webp 743w" sizes="(max-width: 389px) 162px, (max-width: 740px) 42vw, 307px" width="743" height="969" loading="lazy" decoding="async" alt="Four participants holding their certificates outside the campus building"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-2.webp" srcset="assets/img/events/vibeathon-2-phone.webp 520w, assets/img/events/vibeathon-2.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="A team holding certificates in front of the event backdrop"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-6.webp" srcset="assets/img/events/vibeathon-6-phone.webp 520w, assets/img/events/vibeathon-6.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="A team coding together during a round"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-5.webp" srcset="assets/img/events/vibeathon-5-phone.webp 520w, assets/img/events/vibeathon-5.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="Participants working on laptops at their desks"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-7.webp" srcset="assets/img/events/vibeathon-7-phone.webp 520w, assets/img/events/vibeathon-7.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="Teams at work across the room"></figure>
+            <figure class="print"><img src="assets/img/events/vibeathon-9.webp" srcset="assets/img/events/vibeathon-9-phone.webp 520w, assets/img/events/vibeathon-9.webp 900w" sizes="(max-width: 389px) 158px, (max-width: 740px) 41vw, 300px" width="900" height="1200" loading="lazy" decoding="async" alt="A team of four working on their project"></figure>
+          </div>
+          <p class="wrap tags" data-reveal><span class="tag">1st · “Not Qualified”</span><span class="tag">2nd · “Commit &amp; Chill”</span><span class="tag">3rd · “VibeCheck 404”</span></p>
+        </article>
+
+        <article class="event">
+          <div class="wrap">
+            <p class="tag" data-reveal data-crypt>INNOVATE 1.0&nbsp;· Ideathon with IEEE SB&nbsp;· 19 Aug 2026</p>
+            <h2 class="huge" data-reveal data-beat=".02"><span class="sr-only">INNOVATE 1.0: </span>Think. Innovate.<br><em>Inspire.</em></h2>
+          </div>
+          <div class="rail" tabindex="0" role="group" aria-label="INNOVATE 1.0 photos. Drag sideways or use the arrow keys">
+            <figure class="print"><img src="assets/img/events/ideathon-1.webp" width="1200" height="756" loading="lazy" decoding="async" alt="Participants, winners and organisers of INNOVATE 1.0 with prize cheques and trophies"></figure>
+            <figure class="print"><img src="assets/img/events/ideathon-3.webp" width="800" height="600" loading="lazy" decoding="async" alt="The winning team holding their trophy and a ₹5,000 cheque"></figure>
+            <figure class="print"><img src="assets/img/events/ideathon-2.webp" width="1200" height="759" loading="lazy" decoding="async" alt="A participant receiving a memento in front of the INNOVATE screen"></figure>
+            <figure class="print"><img src="assets/img/events/ideathon-5.webp" width="800" height="533" loading="lazy" decoding="async" alt="Innovate 1.0 trophies for the winner, runner-up and second runner-up"></figure>
+            <figure class="print"><img src="assets/img/events/ideathon-4.webp" width="800" height="533" loading="lazy" decoding="async" alt="Event title slide reading: INNOVATE. Think. Create. Innovate."></figure>
+          </div>
+          <p class="wrap tags" data-reveal><span class="tag">1st · ₹5,000</span><span class="tag">2nd · ₹3,000</span><span class="tag">3rd · ₹2,000</span><span class="tag dim">Also ran · SIH Internal Hackathon · 7 Sep 2026</span></p>
+        </article>
+      </section>
+
+      <!-- ============ 4 · TEAM: a sheet of paper adrift in the dusk ============ -->
+      <section class="scene" id="team">
+        <div class="sheet">
+          <p class="tag ink" data-reveal data-crypt>14 people keep this running</p>
+          <h2 class="huge" data-reveal>The <em>builders.</em></h2>
+          <!-- Team cards, one per line, in the order they show. To add, remove or change someone, see instructions.md ("Team members"). -->
+          <ul class="faces">
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/ansh-dhingra-b66a20215/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/ansh-sir.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Mr. Ansh Dhingra</b><i>Cloud Club Coordinator</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/vipul-joshi-77167930b/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/vipul.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Vipul Joshi</b><i>Club Lead</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/tarun-ruwali/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/tarun.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Tarun Ruwali</b><i>Vice Lead</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/tapas-mishra-a7169b322/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/tapas-mishra.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Tapas Mishra</b><i>Head · DevOps</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/shubham-singh-475260380/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/shubham.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Shubham Singh</b><i>Head · Cloud Security</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/harshita-padaliya-994036330/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/harshita.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Harshita Padaliya</b><i>Head · Cloud Architecture</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/sumit-singh-bagdwal" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/sumit.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Sumit Singh Bagdwal</b><i>Head · Cloud Data Engineering &amp; Analytics</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/harshit-pargain-699335203" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/harshit.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Harshit Pargain</b><i>Event Management Lead</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/karan-bisht-091039325" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/karan-bisht.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Karan Bisht</b><i>Community &amp; Social Media Lead</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/jasmin-kaur-91847138a/" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/jasmin.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Jasmin Kaur</b><i>Technical Team</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/rashmi-bora-1baa98378" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/rashmi.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Rashmi Bora</b><i>Technical Team</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/ronak-mehta-a371b13b1" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/ronak.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Ronak Mehta</b><i>Technical Team</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/miss-shiwani-357310378" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/shiwani.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Shiwani</b><i>Event Management</i></a></li>
+            <li data-reveal><a class="face" href="https://www.linkedin.com/in/tanya-chugh-763294379" target="_blank" rel="noopener noreferrer"><img src="assets/img/team/tanya-chugh.webp" width="480" height="600" loading="lazy" decoding="async" alt=""><b>Tanya Chugh</b><i>Community &amp; Social Media</i></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 5 · JOIN: night ============ -->
+      <section class="join" id="join">
+        <div class="join-copy">
+          <h2 class="huge" data-reveal data-beat=".02">Your <em>turn.</em></h2>
+          <p class="tag" data-reveal data-crypt>No AWS experience required&nbsp;· open to every Graphic Era student</p>
+          <!-- Constellation, off until there is a real number: read the member count off the club's Meetup page and add  data-members="N"
+               to the next line. js/extras.js then draws one star per member (150 at most) and writes the caption under them. -->
+          <div class="stars" data-reveal aria-hidden="true"></div>
+          <p class="tag star-note" data-reveal></p>
+          <!-- role="list": Safari stops announcing a list once its numbers are styled away -->
+          <ol class="pipeline" role="list">
+            <li data-reveal><span class="tag">Stage 1</span><a class="pill blue big" href="https://chat.whatsapp.com/KJ8cUIfKNcVFPbrzMUJcEo" target="_blank" rel="noopener noreferrer" data-ev="out:join">Join the chat ↗</a><small>The club's WhatsApp group</small></li>
+            <li data-reveal><span class="tag">Stage 2</span><a class="pill big" href="https://www.meetup.com/aws-sbg-at-graphic-era-hill-university-bhimtal" target="_blank" rel="noopener noreferrer" data-ev="out:meetup">RSVP on Meetup ↗</a><small>Official events and attendance</small></li>
+            <li data-reveal><span class="tag">Stage 3</span><a class="pill big" href="https://builder.aws.com/start" target="_blank" rel="noopener noreferrer" data-ev="out:builder">Create your Builder profile ↗</a><small>At builder.aws.com</small></li>
+          </ol>
+          <button class="pill" type="button" data-share="" data-reveal>Share this site</button>
+        </div>
+        <div class="bank" style="--at:-33s"><div class="belt"><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture><picture><source srcset="assets/sky/clouds.avif" type="image/avif"><img src="assets/sky/clouds.webp" width="6656" height="528" alt="" loading="lazy"></picture></div></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p class="wordmark"><img src="assets/img/gehu.webp" width="160" height="160" alt="Graphic Era Hill University" loading="lazy"><img src="assets/img/logo.webp" width="158" height="160" alt="" loading="lazy"><em>AWS Student Builder Group</em></p>
+        <div class="cols">
+          <div>
+            <h3>Scenes</h3>
+            <a href="#sky">Sky</a><a href="#stack">Stack</a><a href="#events">Events</a><a href="#team">Team</a><a href="#join">Join</a>
+          </div>
+          <div>
+            <h3>Read</h3>
+            <a href="assets/docs/Handbook.pdf" target="_blank" rel="noopener" data-ev="read:handbook">Handbook · PDF, 10 MB</a>
+            <a href="articles/article-1.html" data-ev="read:article">What actually runs the internet?</a>
+          </div>
+          <div>
+            <h3>Find us</h3>
+            <a href="https://www.linkedin.com/company/aws-student-builderr-group-gehu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com/awssbggehu" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.meetup.com/aws-sbg-at-graphic-era-hill-university-bhimtal" target="_blank" rel="noopener noreferrer">Meetup</a>
+            <a href="mailto:awssbggehu@gmail.com">awssbggehu<wbr>@gmail.com</a>
+          </div>
+        </div>
+        <p class="fine">Graphic Era Hill University, Bhimtal · © <span id="year">2026</span> ·
+          <a href="/privacy.html">Privacy</a> ·
+          Sky photos: Poly Haven (CC0)</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- extras.js comes first: main.js can send a message while it starts, and the listener must already be there. -->
+  <script src="js/extras.js"></script>
+  <script src="assets/audio/beatmap.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

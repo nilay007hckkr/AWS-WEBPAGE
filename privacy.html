@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy · AWS Student Builder Group</title>
+  <meta name="description" content="What this website keeps on your device, what it sends, and what it does not.">
+  <meta name="theme-color" content="#0a1a4a">
+  <!-- Root-absolute paths, like 404.html. No inline script, so the security policy needs no hash for this page. -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <!-- This page must only say what the site really does. If js/extras.js or js/main.js starts keeping or sending something new, write it here first. -->
+  <main class="plain wrap">
+    <p><a class="pill" href="/">← Back to the site</a></p>
+    <h1>Privacy</h1>
+    <p>This page is about this website only. It is run by the AWS Student Builder Group at Graphic Era Hill University, Bhimtal, a student club.</p>
+
+    <h2>What stays on your device</h2>
+    <p>The site sets no cookies. It keeps a few small notes in your browser's own storage, so it can remember your choices. They are never sent to us.</p>
+    <ul>
+      <li><code>sound</code>: whether you entered with music or muted, so you are not asked again.</li>
+      <li><code>motion</code>: whether you switched the moving sky off.</li>
+      <li><code>hinted</code>: that this tab has already shown you the "Music is off" note. It is forgotten when you close the tab.</li>
+    </ul>
+    <p>Clearing this site's data in your browser settings removes all of them.</p>
+
+    <h2>What your browser sends</h2>
+    <p>To show you a page, your browser asks the company that hosts this site (Vercel) for it, as it does for every website. That request carries your IP address and the kind of browser you use.</p>
+    <p>The fonts, photos and music come from this same site. There are no adverts and nothing embedded from other companies.</p>
+
+    <h2>Counting visits</h2>
+    <p id="stats-off">Nothing about this visit is counted.</p>
+    <!-- Shown by js/extras.js once counting is switched on (tools/analytics/README.md); until then only the line above is true. -->
+    <div id="stats-on" hidden>
+      <p>The club would like to know which parts of the site are used. Counting happens only if you answer "Allow" when the site asks. If you say no, or do not answer, nothing is sent.</p>
+      <p>If you allow it, the site adds one line to the club's table each time you open the home page or this page, reach a new part of the home page, follow a join link, or open the Handbook or the article. A line holds one of four words (view, scene, out, read), a short label such as the page address or "meetup", and the time. It holds no name, no ID and nothing you typed.</p>
+      <p>Your answer is kept on your device, under <code>stats</code>. The button below changes it at any time.</p>
+      <p>The table is kept in a database the club uses at Supabase. Its servers see your IP address and which browser you use when a line arrives, as any server does; the line itself holds neither. Supabase also keeps its own log of each request, which the club can open, for 1 day on its free plan and longer on paid ones.</p>
+      <p><button class="pill" id="stats-toggle" type="button" aria-pressed="false">Count my visits</button></p>
+    </div>
+
+    <h2>Links that leave</h2>
+    <p>WhatsApp, Meetup, LinkedIn, Instagram and the AWS Builder site have their own privacy policies. This site does not tell them which page you came from.</p>
+
+    <h2>Contact</h2>
+    <p>Questions, or want a photo or name of yours changed or removed? Write to <a href="mailto:awssbggehu@gmail.com">awssbggehu@gmail.com</a>.</p>
+  </main>
+
+  <script src="/js/extras.js"></script>
+</body>
+
+</html>
