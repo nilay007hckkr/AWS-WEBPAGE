@@ -382,6 +382,14 @@ section 2, step 4.
 
 ## 11. For maintainers
 
+### Where things live
+
+- **Code:** this GitHub repository (private). Collaborators: Settings -> Collaborators.
+- **Hosting:** Vercel, team **AWS**, project **awsclubgehu**, connected to this repository. Every merge to `main` builds
+  and goes live by itself; the project's own address is https://awsclubgehu.vercel.app.
+- **Domain:** `www.awsclubgehu.in` (the bare `awsclubgehu.in` redirects to it). Its DNS is managed at Hostinger and
+  points to Vercel; the domain itself is added under the Vercel project's **Settings -> Domains**.
+
 The repository is **private** on GitHub's free plan, and the site is on Vercel's free (Hobby) plan. That decides how
 things work:
 
