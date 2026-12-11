@@ -1,0 +1,7 @@
+# Once a month, opens a pull request if the GitHub Actions used in .github/workflows have a newer version.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

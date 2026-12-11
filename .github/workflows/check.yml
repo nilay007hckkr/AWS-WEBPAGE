@@ -1,0 +1,23 @@
+# Runs tools/check_site.py on every pull request and every push to main. Maintainers merge a pull request only when this is green.
+name: Site check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read            # read-only: this job can look at the code, never change it
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site-check:
+    name: site-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (pinned to an exact commit; Dependabot proposes updates)
+        with:
+          persist-credentials: false
+      - name: Check the site
+        run: python3 tools/check_site.py
