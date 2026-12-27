@@ -31,7 +31,7 @@ The site is plain HTML, CSS and JavaScript. Almost every change is in one file, 
   Harshit Pargain`, `Events: photos for Hackathon 2027`.
 - **Prepare every photo before you upload it** (section 3): WebP format, the right size, and no hidden camera data.
   Phone photos can carry the GPS location where they were taken. Once a file is uploaded, even to your own branch,
-  everyone with access to the repository can download it from the history, even after you delete it. If you uploaded
+  anyone can download it from the history (this repository is public), even after you delete it. If you uploaded
   an unprepared photo by mistake, tell a maintainer straight away.
 - **Ask before you publish a photo of someone.** Only use photos the people in them are happy to have online.
 - **No passwords, keys or tokens, ever.** The check blocks the usual kinds.
@@ -77,10 +77,10 @@ branch -> edit -> pull request -> automatic check -> a maintainer reviews and me
 6. Wait a minute and look at the bottom of the pull request:
    - **site-check** turns green (passed) or red (failed). If it is red, click **Details** and read section 9. Fix the
      file on your branch (pencil icon, **Commit directly to the `your-branch-name` branch**); the check runs again.
-   - **Vercel** may say the deployment is blocked or suggest upgrading to Pro. That is expected for members' branches
-     on our free plan: ignore it. The site is built when a maintainer merges.
-7. Tell a maintainer that it is ready (in the club group, with the link). They review it and merge it. The live site
-   updates about a minute after the merge.
+   - **Vercel** builds a preview of the whole site with your change and posts a link. Opening it needs a login to the
+     club's Vercel account, so the maintainer looks at it for you.
+7. Tell a maintainer that it is ready (in the club group, with the link). They review it, approve it and merge it.
+   The live site updates about a minute after the merge.
 
 To see your change before it is live, use section 10 (on your own computer). Otherwise the maintainer checks it.
 
@@ -384,27 +384,30 @@ section 2, step 4.
 
 ### Where things live
 
-- **Code:** this GitHub repository (private). Collaborators: Settings -> Collaborators.
+- **Code:** this GitHub repository. It is **public**: anyone can read and copy the code and its whole history, but
+  only collaborators (Settings -> Collaborators) can change it.
 - **Hosting:** Vercel, team **AWS**, project **awsclubgehu**, connected to this repository. Every merge to `main` builds
   and goes live by itself; the project's own address is https://awsclubgehu.vercel.app.
 - **Domain:** `www.awsclubgehu.in` (the bare `awsclubgehu.in` redirects to it). Its DNS is managed at Hostinger and
   points to Vercel; the domain itself is added under the Vercel project's **Settings -> Domains**.
 
-The repository is **private** on GitHub's free plan, and the site is on Vercel's free (Hobby) plan. That decides how
-things work:
+How the repository is set up:
 
-- **Only the repository owner's commits deploy.** Vercel Hobby builds a private repository's commits only when the
-  owner wrote them, so members' branches show "blocked". **Merge pull requests with "Create a merge commit"** (the
-  only option enabled): the merge commit is the owner's, and it deploys.
-- **Nothing technically stops a collaborator from pushing to `main`** (protected branches need a public repository
-  or GitHub Pro; students can get Pro free through the GitHub Student Developer Pack, and then protect `main`: require
-  a pull request and the `site-check` status check). So add only current club members you trust (Settings ->
-  Collaborators -> Add people), remove people when they leave, and ask everyone to turn on two-factor authentication
-  (GitHub -> Settings -> Password and authentication).
-- **Never add Actions secrets** (such as a Vercel token) to this repository: any member's branch can add a workflow
-  that prints them.
-- **GitHub does not scan private repositories for leaked keys on the free plan.** `tools/check_site.py` blocks the
-  common kinds; still read every pull request.
+- **Public, so nothing private may ever be committed.** Anyone can download every file and every old version. The
+  check blocks the usual keys and photos with GPS data, and GitHub's **secret scanning** and **push protection** are
+  on: GitHub refuses a push that contains a known kind of key and warns about any it finds.
+- **`main` is protected.** Changes reach it only through a pull request with a green `site-check` and one approval;
+  nobody can force-push or delete it. Only the merge-commit button is enabled, and branches are deleted after merging.
+  As the admin, you merge your own pull requests by ticking **Merge without waiting for requirements to be met
+  (bypass rules)**; use it only for those.
+- **Every merge to `main` deploys by itself**, whoever wrote the change.
+- **Pull requests from people outside the club** (from a fork): GitHub runs the check only after you click
+  **Approve and run**, and Vercel builds a preview only after you authorize it in its comment. Read every line first,
+  and do not merge outside changes to anything but text and photos.
+- **Collaborators:** add only current club members you trust, remove people when they leave, and ask everyone to turn
+  on two-factor authentication (GitHub -> Settings -> Password and authentication).
+- **Never add Actions secrets** (such as a Vercel token) to this repository: a workflow on a member's branch could print
+  them, and the logs are public.
 
 ### Reviewing a pull request
 
@@ -415,15 +418,12 @@ things work:
    `.gitmodules`, `.npmrc`, and any new `.py` file: a change there can switch off the check or the security settings.
    A member's pull request should not touch them.
 3. Look at every new photo (is everyone in it fine with being online?).
-4. Check `main`'s commit list (**Commits**, or the **Actions** tab, where the check also runs on every push to `main`):
-   every commit on `main` must be a merge of a reviewed pull request. A "blocked" production deployment in Vercel means
-   someone pushed to `main` directly: review or revert that before you merge anything, because your next merge would
-   deploy it too.
+4. Open the **Vercel** preview link from the pull request and look at the change on a phone-sized window.
 5. To look at the page before merging: `git fetch origin && git switch BRANCH`, then `python3 -I -m http.server 8000`.
    If the pull request changes `tools/`, do not run its `tools/*.py` on your computer. The local preview has no
    security headers, so it can look right and still be blocked on the live site.
-6. **Merge pull request** (merge commit); the branch is deleted by itself. The site updates about a minute
-   later; check it.
+6. **Approve** it (Files changed -> Review changes -> Approve), then **Merge pull request**; the branch is deleted by
+   itself. The site updates about a minute later; check it.
 
 ### When something goes wrong
 
@@ -434,8 +434,9 @@ things work:
 - **A merge did not deploy:** in the Vercel dashboard open the project's **Deployments** to see why, and try
   **Redeploy** there first. As the owner you can also deploy from your own computer: make a fresh clone of `main`
   (`git status` must show nothing extra), then run `npx vercel --prod` in it (needs Node.js; log in when it asks).
-- **A key, password or private photo was committed:** removing it from the files does not remove it from the
-  history. Cancel the key where it was issued (or ask the person in the photo). Then ask a maintainer comfortable
+- **A key, password or private photo was committed:** the repository is public, so treat it as already copied.
+  Removing it from the files does not remove it from the history. Cancel the key where it was issued (or ask the
+  person in the photo). Then ask a maintainer comfortable
   with Git to remove it from the history, delete the branch, delete every Vercel deployment that contained it
   (Vercel -> Deployments -> `...` -> Delete), and ask GitHub Support to remove the pull request's references and
   cached views.
